@@ -11,9 +11,9 @@ Note that by default, the module global `asyncore.socket_map` is used. A differe
 = Sample Usage =
 
 {{{
-import mplayer.async
+from mplayer.async import AsyncPlayer
 
-player = mplayer.async.AsyncPlayer()
+player = AsyncPlayer()
 player.args = ['-really-quiet', '-msglevel', 'global=6']
 
 def handle_data(data):
