@@ -8,6 +8,18 @@ An out-of-process wrapper for MPlayer. It provides the basic Pythonic interface 
 
 Note that both MPlayer's stdout and stderr are not `PIPE`d. This means that query-type methods such as `Player.get_file_name()` will not work by default. To use the query-type methods, create an instance with `stdout=PIPE`. Be warned though that the MPlayer process might hang if the pipe buffers get filled up.
 
+= Introspection =
+
+In actuality, only a few number of methods are defined in `Player`. Most methods such as `loadfile()`, `get_file_name()`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
+
+{{{
+# First, specify the correct path to the MPlayer executable
+mplayer.Player.path = '/actual/path/to/the/mplayer-bin'
+
+# Then, manually call the introspect() class method
+mplayer.Player.introspect()
+}}}
+
 = Sample Usage =
 
 {{{
@@ -17,12 +29,12 @@ import mplayer
 # PIPE stdout so that query-type methods such as get_file_name() can be used
 player = mplayer.Player(stdout=mplayer.PIPE)
 
-# start the MPlayer process
+# Start the MPlayer process
 player.start()
 
-# play a file
-player.loadlist(sys.argv[1:])
+# Play a file
+player.loadfile(sys.argv[1:])
 
-# print the filename
+# Print the filename
 print player.get_file_name()
 }}}
