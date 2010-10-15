@@ -1,0 +1,36 @@
+= Synopsis =
+
+{{{
+GtkPlayerView()
+}}}
+
+`GtkPlayerView` is a subclass of `gtk.Socket`. It can be readily used in GTK applications because it uses `GPlayer` internally to control MPlayer. It has one custom signal, `complete`, which is emitted when the currently playing file is finished.
+
+= Sample Usage =
+
+{{{
+import sys
+
+# Create a window
+w = gtk.Window()
+w.set_size_request(640, 480)
+w.set_title('GtkPlayer')
+
+# Quit application when this window is closed
+w.connect('destroy', gtk.main_quit)
+
+# Create a player view
+p = GtkPlayerView()
+
+# Quit application after file has finished playing
+p.connect('complete', gtk.main_quit)
+
+w.add(p)
+w.show_all()
+
+# Play the file
+p.loadfile(sys.argv[1])
+
+# Enter the GTK main loop
+gtk.main()
+}}}
