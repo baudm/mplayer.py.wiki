@@ -1,0 +1,36 @@
+#summary One-sentence summary of this page.
+
+= Synopsis =
+
+{{{
+AsyncPlayer(args=(), stdout=PIPE, stderr=None, socket_map=None)
+}}}
+
+This is a `Player` subclass with asyncore integration. It is meant to be used together with `asyncore.loop` to take advantage of the publish-subscribe system.
+
+Note that by default, the module global `asyncore.socket_map` is used. A different `socket_map` can be specified.
+
+= Sample Usage =
+
+{{{
+import sys
+import mplayer.async
+
+player = mplayer.async.AsyncPlayer()
+player.args = ['-really-quiet', '-msglevel', 'global=6'] + sys.argv[1:]
+
+def handle_data(data):
+    if not data.startswith('EOF code'):
+        print('log: %s' % (data, ))
+    else:
+        player.quit()
+
+# hook a subscriber to MPlayer's stdout
+player.stdout.hook(handle_data)
+
+# start the MPlayer process
+player.start()
+
+# run the asyncore event loop
+asyncore.loop()
+}}}
