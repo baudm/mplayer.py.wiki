@@ -11,10 +11,10 @@ This is a `Player` subclass with Qt integration. It is meant to be used together
 {{{
 import sys
 from PyQt4 import QtCore
-import mplayer.qt4
+from mplayer.qt4 import QtPlayer
 
 app = QtCore.QCoreApplication(sys.argv)
-player = mplayer.qt4.QtPlayer()
+player = QtPlayer()
 player.args = ['-really-quiet', '-msglevel', 'global=6']
 
 def handle_data(data):
