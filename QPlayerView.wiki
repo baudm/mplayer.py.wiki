@@ -1,0 +1,36 @@
+= Synopsis =
+
+{{{
+QPlayerView(parent=None)
+}}}
+
+`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer`. Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. It has one custom signal, `completed`, which is emitted when the currently playing file is finished.
+
+= Sample Usage =
+
+{{{
+import sys
+from PyQt4 import QtGui
+from mplayer.qt4 import QPlayerView
+
+app = QtGui.QApplication(sys.argv)
+# Main widget
+w = QtGui.QWidget()
+w.resize(640, 480)
+w.setWindowTitle('QtPlayer')
+
+# Create a player view
+p = QPlayerView(w)
+
+# Quit application after file has finished playing
+p.completed.connect(app.closeAllWindows)
+
+p.resize(640, 480)
+w.show()
+
+# Play the file
+p.loadfile('/path/to/file.mkv')
+
+# Enter the Qt event loop
+sys.exit(app.exec_())
+}}}
