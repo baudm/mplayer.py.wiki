@@ -23,7 +23,6 @@ mplayer.Player.introspect()
 = Sample Usage =
 
 {{{
-import sys
 import mplayer
 
 # PIPE stdout so that query-type methods such as get_file_name() can be used
@@ -33,7 +32,7 @@ player = mplayer.Player(stdout=mplayer.PIPE)
 player.start()
 
 # Play a file
-player.loadfile(sys.argv[1:])
+player.loadfile('/path/to/file.mkv')
 
 # Print the filename
 print player.get_file_name()
