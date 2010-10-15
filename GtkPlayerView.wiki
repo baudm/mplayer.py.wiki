@@ -4,7 +4,7 @@
 GtkPlayerView()
 }}}
 
-`GtkPlayerView` is a subclass of `gtk.Socket`. It can be readily used in GTK applications because it uses `GPlayer` internally to control MPlayer. It has one custom signal, `complete`, which is emitted when the currently playing file is finished.
+`GtkPlayerView` is a subclass of `gtk.Socket`. Because of this, it can be readily used in GTK applications. Moreover, it uses `GPlayer` internally to control MPlayer. It has one custom signal, `complete`, which is emitted when the currently playing file is finished.
 
 = Sample Usage =
 
