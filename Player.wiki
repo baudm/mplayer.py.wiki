@@ -22,7 +22,7 @@ Player.path = '/actual/path/to/the/mplayer-bin'
 Player.introspect()
 }}}
 
-Note that this also applies to all subclasses of `Player`.
+*Note that introspection also applies to all subclasses of `Player`.*
 
 = Sample Usage =
 
