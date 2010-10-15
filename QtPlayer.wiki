@@ -21,7 +21,10 @@ def handle_data(data):
     if not data.startswith('EOF code'):
         print('log: %s' % (data, ))
     else:
+        # Terminate MPlayer
         player.quit()
+        # Quit the application
+        app.quit()
 
 # Hook a subscriber to MPlayer's stdout
 player.stdout.hook(handle_data)
