@@ -9,6 +9,9 @@ GtkPlayerView()
 = Sample Usage =
 
 {{{
+import gtk
+from mplayer.gtk2 import GtkPlayerView
+
 # Create a window
 w = gtk.Window()
 w.set_size_request(640, 480)
@@ -29,6 +32,6 @@ w.show_all()
 # Play the file
 p.loadfile('/path/to/file.mkv')
 
-# Enter the GTK main loop
+# Enter the GTK event loop
 gtk.main()
 }}}
