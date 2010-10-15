@@ -10,9 +10,9 @@ This is a `Player` subclass with GTK/GObject integration. It is meant to be used
 
 {{{
 import gtk
-import mplayer.gtk2
+from mplayer.gtk2 import GPlayer
 
-player = mplayer.gtk2.GPlayer()
+player = GPlayer()
 player.args = ['-really-quiet', '-msglevel', 'global=6']
 
 def handle_data(data):
