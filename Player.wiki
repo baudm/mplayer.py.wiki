@@ -14,10 +14,14 @@ Note that both MPlayer's stdout and stderr are not `PIPE`d. This means that quer
 import sys
 import mplayer
 
-player = mplayer.Player(sys.argv[1:], stdout=mplayer.PIPE)
+# PIPE stdout so that query-type methods such as get_file_name() can be used
+player = mplayer.Player(stdout=mplayer.PIPE)
 
 # start the MPlayer process
 player.start()
+
+# play a file
+player.loadlist(sys.argv[1:])
 
 # print the filename
 print player.get_file_name()
