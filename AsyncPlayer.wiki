@@ -11,7 +11,6 @@ Note that by default, the module global `asyncore.socket_map` is used. A differe
 = Sample Usage =
 
 {{{
-import sys
 import mplayer.async
 
 player = mplayer.async.AsyncPlayer()
@@ -30,7 +29,7 @@ player.stdout.hook(handle_data)
 player.start()
 
 # play a file
-player.loadfile(sys.argv[1:])
+player.loadfile('/path/to/file.mkv')
 
 # run the asyncore event loop
 asyncore.loop()
