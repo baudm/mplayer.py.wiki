@@ -1,0 +1,24 @@
+= Synopsis =
+
+{{{
+Player(args=(), stdout=None, stderr=None)
+}}}
+
+An out-of-process wrapper for MPlayer. It provides the basic Pythonic interface for sending commands and receiving responses to and from MPlayer. Take note that MPlayer is always started in 'slave', 'idle', and 'quiet' modes.
+
+Note that both MPlayer's stdout and stderr are not `PIPE`d. This means that query-type methods such as `Player.get_file_name()` will not work by default. To use the query-type methods, create an instance with `stdout=PIPE`. Be warned though that the MPlayer process might hang if the pipe buffers get filled up.
+
+= Sample Usage =
+
+{{{
+import sys
+import mplayer
+
+player = mplayer.Player(sys.argv[1:], stdout=mplayer.PIPE)
+
+# start the MPlayer process
+player.start()
+
+# print the filename
+print player.get_file_name()
+}}}
