@@ -13,20 +13,24 @@ Note that both MPlayer's stdout and stderr are not `PIPE`d. This means that quer
 In actuality, only a few number of methods are defined in `Player`. Most methods such as `loadfile()`, `get_file_name()`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
 
 {{{
+from mplayer import Player
+
 # First, specify the correct path to the MPlayer executable
-mplayer.Player.path = '/actual/path/to/the/mplayer-bin'
+Player.path = '/actual/path/to/the/mplayer-bin'
 
 # Then, manually call the introspect() class method
-mplayer.Player.introspect()
+Player.introspect()
 }}}
+
+Note that this also applies to all subclasses of `Player`.
 
 = Sample Usage =
 
 {{{
-import mplayer
+from mplayer import Player
 
 # PIPE stdout so that query-type methods such as get_file_name() can be used
-player = mplayer.Player(stdout=mplayer.PIPE)
+player = Player(stdout=mplayer.PIPE)
 
 # Start the MPlayer process
 player.start()
