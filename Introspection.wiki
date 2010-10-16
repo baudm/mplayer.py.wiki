@@ -47,7 +47,7 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 || get_meta_track*^2^* || changed || Exposed as `meta_track` property ||
 || get_meta_year*^2^* || changed || Exposed as `meta_year` property ||
 || get_percent_pos*^1^* || excluded || Use `percent_pos` property instead ||
-|| get_property || excluded || Internal use ||
+|| get_property || excluded || Internally used ||
 || get_sub_visibility*^1^* || excluded || Use `sub_visibility` property instead ||
 || get_time_length*^1^* || excluded || Use `length` property instead ||
 || get_time_pos*^1^* || excluded || Use `time_pos` property instead ||
@@ -61,7 +61,7 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 || osd*^1^* || excluded || Use `osdlevel` property instead ||
 || panscan || excluded || Use `panscan` property instead ||
 || saturation || excluded || Use `saturation` property instead ||
-|| set_property || excluded || Internal use ||
+|| set_property || excluded || Internally used ||
 || sub_alignment || excluded || Use `sub_alignment` property instead ||
 || sub_delay || excluded || Use `sub_delay` property instead ||
 || sub_demux || excluded || Use `sub_demux` property instead ||
@@ -113,7 +113,7 @@ The types of the properties are automatically converted from the MPlayer type to
 This can be seen in the following example:
 
 {{{
-p = Player(stdout=mplayer.PIPE)
+p = Player()
 p.start()
 p.loadfile('/path/to/file.mkv')
 p.fullscreen # returns a bool, True or False
