@@ -32,6 +32,26 @@ Most of the command and property names were preserved. Note that commands are ex
 
 The following list the changes:
 
+=== Types ===
+|| *MPlayer Type* || *Python Type* ||
+|| Flag || bool ||
+|| Float || float ||
+|| Integer || int ||
+|| Position || int ||
+|| String || str ||
+|| Time || float ||
+
+The types of the properties are automatically converted from the MPlayer type to the Python type and vice-versa as can be seen in the following example:
+
+{{{
+p = Player(stdout=mplayer.PIPE)
+p.start()
+p.loadfile('/path/to/file.mkv')
+p.fullscreen # returns a bool, True or False
+p.speed # returns a float
+p.fullscreen = True # set to fullscreen
+}}}
+
 === Commands ===
 || *Command* || *Status* || *Remark* ||
 || get_audio_bitrate || excluded || Use `audio_bitrate` property instead ||
@@ -58,6 +78,7 @@ The following list the changes:
 
 === Properties ===
 || *Property* || *Status* || *Remark* ||
+|| metadata || excluded || Use the `meta_*` properties described above ||
 || mute || renamed || Renamed to `muted` to avoid conflict with the `mute()` method ||
 || pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
 || path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
