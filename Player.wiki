@@ -2,7 +2,7 @@
 = Synopsis =
 
 {{{
-Player(args=(), stdout=None, stderr=None)
+Player(args=(), stdout=PIPE, stderr=None)
 }}}
 
 An out-of-process wrapper for MPlayer. It provides the basic Pythonic interface for sending commands and receiving responses to and from MPlayer. Take note that MPlayer is always started in 'slave', 'idle', and 'quiet' modes.
@@ -14,8 +14,7 @@ Note that both MPlayer's stdout and stderr are not `PIPE`d. This means that quer
 {{{
 from mplayer import Player
 
-# PIPE stdout so that query-type methods such as get_file_name() can be used
-player = Player(stdout=mplayer.PIPE)
+player = Player()
 
 # Start the MPlayer process
 player.start()
@@ -24,5 +23,11 @@ player.start()
 player.loadfile('/path/to/file.mkv')
 
 # Print the filename
-print player.get_file_name()
+print player.filename
+
+# Seek +5 seconds
+player.time_pos += 5
+
+# Set to fullscreen
+player.fullscreen = True
 }}}
