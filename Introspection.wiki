@@ -17,49 +17,88 @@ Player.introspect()
 
 *Note that introspection also applies to all subclasses of `Player`.*
 
+= Details =
+
 Most of the command and property names were preserved. Note that commands are exposed as _methods_ and properties as _properties_ (new-style classes).
 
 The following tables list the changes:
 
-= Commands =
+== Commands ==
 
 MPlayer commands can be listed using: `mplayer -input cmdlist`
 
 || *Command* || *Status* || *Remark* ||
-|| get_audio_bitrate || excluded || Use `audio_bitrate` property instead ||
-|| get_audio_codec || excluded || Use `audio_codec` property instead ||
-|| get_audio_samples || excluded || Use `audio_format` property instead ||
-|| get_file_name || excluded || Use `filename` property instead ||
-|| get_meta_album || changed || Exposed as `meta_album` property ||
-|| get_meta_artist || changed || Exposed as `meta_artist` property ||
-|| get_meta_comment || changed || Exposed as `meta_comment` property ||
-|| get_meta_genre || changed || Exposed as `meta_genre` property ||
-|| get_meta_title || changed || Exposed as `meta_title` property ||
-|| get_meta_track || changed || Exposed as `meta_track` property ||
-|| get_meta_year || changed || Exposed as `meta_year` property ||
-|| get_percent_pos || excluded || Use `percent_pos` property instead ||
+|| ass_use_margins || excluded || Use `ass_use_margins` property instead ||
+|| audio_delay || excluded || Use `audio_delay` property instead ||
+|| balance || excluded || Use `balance` property instead ||
+|| brightness || excluded || Use `brightness` property instead ||
+|| contrast || excluded || Use `contrast` property instead ||
+|| frame_drop*^1^* || excluded || Use `framedropping` property instead ||
+|| gamma || excluded || Use `gamma` property instead ||
+|| get_audio_bitrate*^1^* || excluded || Use `audio_bitrate` property instead ||
+|| get_audio_codec*^1^* || excluded || Use `audio_codec` property instead ||
+|| get_audio_samples*^1^* || excluded || Use `audio_format` property instead ||
+|| get_file_name*^1^* || excluded || Use `filename` property instead ||
+|| get_meta_album*^2^* || changed || Exposed as `meta_album` property ||
+|| get_meta_artist*^2^* || changed || Exposed as `meta_artist` property ||
+|| get_meta_comment*^2^* || changed || Exposed as `meta_comment` property ||
+|| get_meta_genre*^2^* || changed || Exposed as `meta_genre` property ||
+|| get_meta_title*^2^* || changed || Exposed as `meta_title` property ||
+|| get_meta_track*^2^* || changed || Exposed as `meta_track` property ||
+|| get_meta_year*^2^* || changed || Exposed as `meta_year` property ||
+|| get_percent_pos*^1^* || excluded || Use `percent_pos` property instead ||
 || get_property || excluded || Internal use ||
-|| get_sub_visibility || excluded || Use `sub_visibility` property instead ||
-|| get_time_length || excluded || Use `length` property instead ||
-|| get_time_pos || excluded || Use `time_pos` property instead ||
-|| get_vo_fullscreen || excluded || Use `fullscreen` property instead ||
-|| get_video_bitrate || excluded || Use `video_bitrate` property instead ||
-|| get_video_codec || excluded || Use `video_codec` property instead ||
-|| get_video_resolution || excluded || Use `video_resolution` property instead ||
+|| get_sub_visibility*^1^* || excluded || Use `sub_visibility` property instead ||
+|| get_time_length*^1^* || excluded || Use `length` property instead ||
+|| get_time_pos*^1^* || excluded || Use `time_pos` property instead ||
+|| get_vo_fullscreen*^1^* || excluded || Use `fullscreen` property instead ||
+|| get_video_bitrate*^1^* || excluded || Use `video_bitrate` property instead ||
+|| get_video_codec*^1^* || excluded || Use `video_codec` property instead ||
+|| get_video_resolution*^1^* || excluded || Use `video_resolution` property instead ||
+|| hue || excluded || Use `hue` property instead ||
+|| loop || excluded || Use `loop` property instead ||
+|| mute || excluded || Use `mute` property instead ||
+|| osd*^1^* || excluded || Use `osdlevel` property instead ||
+|| panscan || excluded || Use `panscan` property instead ||
+|| saturation || excluded || Use `saturation` property instead ||
 || set_property || excluded || Internal use ||
+|| sub_alignment || excluded || Use `sub_alignment` property instead ||
+|| sub_delay || excluded || Use `sub_delay` property instead ||
+|| sub_demux || excluded || Use `sub_demux` property instead ||
+|| sub_file || excluded || Use `sub_file` property instead ||
+|| sub_pos || excluded || Use `sub_pos` property instead ||
+|| sub_scale || excluded || Use `sub_scale` property instead ||
+|| sub_source || excluded || Use `sub_source` property instead ||
+|| sub_visibility || excluded || Use `sub_visibility` property instead ||
+|| sub_vob || excluded || Use `sub_vob` property instead ||
+|| switch_audio || excluded || Use `switch_audio` property instead ||
+|| tv_set_brightness*^1^* || excluded || Use `tv_brightness` property instead ||
+|| tv_set_contrast*^1^* || excluded || Use `tv_contrast` property instead ||
+|| tv_set_hue*^1^* || excluded || Use `tv_hue` property instead ||
+|| tv_set_saturation*^1^* || excluded || Use `tv_saturation` property instead ||
+|| vo_border*^1^* || excluded || Use `border` property instead ||
+|| vo_fullscreen*^1^* || excluded || Use `fullscreen` property instead ||
+|| vo_ontop*^1^* || excluded || Use `ontop` property instead ||
+|| vo_rootwin*^1^* || excluded || Use `rootwin` property instead ||
+|| volume || excluded || Use `volume` property instead ||
 
-= Properties =
+*NOTES:*
+
+*^1^* command name is different from property name
+
+*^2^* command exposed as a property
+
+== Properties ==
 
 MPlayer properties can be listed using: `mplayer -list-properties`
 
 || *Property* || *Status* || *Remark* ||
 || metadata || excluded || Use the `meta_*` properties described above ||
 || metadata/`*` || excluded || Use the `meta_*` properties described above ||
-|| mute || renamed || Renamed to `muted` to avoid conflict with the `mute()` method ||
 || pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
 || path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
 
-= Types =
+== Types ==
 
 The types of the properties are automatically converted from the MPlayer type to the Python type and vice-versa.
 
