@@ -3,7 +3,7 @@
 
 The MPlayer commands and properties found here: http://www.mplayerhq.hu/DOCS/tech/slave.txt are mapped to methods and properties, respectively.
 
-In actuality, only a few number of methods are coded in `Player`. Most methods such as `loadfile()`, `get_file_name()`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
+In actuality, only a few number of methods are coded in `Player`. Most methods such as `loadfile()`, `pause()`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
 
 {{{
 from mplayer import Player
