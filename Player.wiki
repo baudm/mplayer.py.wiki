@@ -10,7 +10,9 @@ Note that both MPlayer's stdout and stderr are not `PIPE`d. This means that quer
 
 = Introspection =
 
-In actuality, only a few number of methods are defined in `Player`. Most methods such as `loadfile()`, `get_file_name()`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
+The MPlayer commands and properties found here: http://www.mplayerhq.hu/DOCS/tech/slave.txt are mapped to methods and properties, respectively.
+
+In actuality, only a few number of methods are coded in `Player`. Most methods such as `loadfile()`, `get_file_name()`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
 
 {{{
 from mplayer import Player
@@ -23,6 +25,42 @@ Player.introspect()
 }}}
 
 *Note that introspection also applies to all subclasses of `Player`.*
+
+== Mapping Changes ==
+
+Most of the command and property names were preserved. Note that commands are exposed as _methods_ and properties as _properties_ (new-style classes).
+
+The following list the changes:
+
+=== Commands ===
+|| *Command* || *Status* || *Remark* ||
+|| get_audio_bitrate || excluded || Use `audio_bitrate` property instead ||
+|| get_audio_codec || excluded || Use `audio_codec` property instead ||
+|| get_audio_samples || excluded || Use `audio_format` property instead ||
+|| get_file_name || excluded || Use `filename` property instead ||
+|| get_meta_album || changed || Exposed as `meta_album` property ||
+|| get_meta_artist || changed || Exposed as `meta_artist` property ||
+|| get_meta_comment || changed || Exposed as `meta_comment` property ||
+|| get_meta_genre || changed || Exposed as `meta_genre` property ||
+|| get_meta_title || changed || Exposed as `meta_title` property ||
+|| get_meta_track || changed || Exposed as `meta_track` property ||
+|| get_meta_year || changed || Exposed as `meta_year` property ||
+|| get_percent_pos || excluded || Use `percent_pos` property instead ||
+|| get_property || excluded || No longer needed ||
+|| get_sub_visibility || excluded || Use `sub_visibility` property instead ||
+|| get_time_length || excluded || Use `length` property instead ||
+|| get_time_pos || excluded || Use `time_pos` property instead ||
+|| get_vo_fullscreen || excluded || Use `fullscreen` property instead ||
+|| get_video_bitrate || excluded || Use `video_bitrate` property instead ||
+|| get_video_codec || excluded || Use `video_codec` property instead ||
+|| get_video_resolution || excluded || Use `video_resolution` property instead ||
+|| set_property || excluded || No longer needed ||
+
+=== Properties ===
+|| *Property* || *Status* || *Remark* ||
+|| mute || renamed || Renamed to `muted` to avoid conflict with the `mute()` method ||
+|| pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
+|| path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
 
 = Sample Usage =
 
