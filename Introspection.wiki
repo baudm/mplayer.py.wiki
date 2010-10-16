@@ -1,3 +1,4 @@
+#labels Featured
 = Introduction =
 
 The MPlayer commands and properties found here: http://www.mplayerhq.hu/DOCS/tech/slave.txt are mapped to methods and properties, respectively.
