@@ -1,4 +1,6 @@
 #labels Featured
+<wiki:toc max_depth="2" />
+
 = Introduction =
 
 The MPlayer commands and properties found here: http://www.mplayerhq.hu/DOCS/tech/slave.txt are mapped to methods and properties, respectively.
@@ -19,13 +21,27 @@ Player.introspect()
 
 = Details =
 
-Most of the command and property names were preserved. Note that commands are exposed as _methods_ and properties as _properties_ (new-style classes).
+== Types ==
 
-The following tables list the changes:
+MPlayer types are automatically converted to the corresponding the Python type and vice-versa.
+
+The following table shows the type map:
+
+|| *MPlayer Type* || *Python Type* ||
+|| Flag || bool ||
+|| Float || float ||
+|| Integer || int ||
+|| Position || int ||
+|| String || str ||
+|| Time || float ||
 
 == Commands ==
 
 MPlayer commands can be listed using: `mplayer -input cmdlist`
+
+Most of the MPlayer commands were implemented as Python methods.
+
+The following table lists the commands that were not implemented (_excluded_) or were implemented as properties (_changed_):
 
 || *Command* || *Status* || *Remark* ||
 || ass_use_margins || excluded || Use `ass_use_margins` property instead ||
@@ -39,13 +55,13 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 || get_audio_codec*^1^* || excluded || Use `audio_codec` property instead ||
 || get_audio_samples*^1^* || excluded || Use `samplerate` and `channels` properties instead ||
 || get_file_name*^1^* || excluded || Use `filename` property instead ||
-|| get_meta_album*^2^* || changed || Exposed as `meta_album` property ||
-|| get_meta_artist*^2^* || changed || Exposed as `meta_artist` property ||
-|| get_meta_comment*^2^* || changed || Exposed as `meta_comment` property ||
-|| get_meta_genre*^2^* || changed || Exposed as `meta_genre` property ||
-|| get_meta_title*^2^* || changed || Exposed as `meta_title` property ||
-|| get_meta_track*^2^* || changed || Exposed as `meta_track` property ||
-|| get_meta_year*^2^* || changed || Exposed as `meta_year` property ||
+|| get_meta_album*^2^* || changed || Implemented as `meta_album` property ||
+|| get_meta_artist*^2^* || changed || Implemented as `meta_artist` property ||
+|| get_meta_comment*^2^* || changed || Implemented as `meta_comment` property ||
+|| get_meta_genre*^2^* || changed || Implemented as `meta_genre` property ||
+|| get_meta_title*^2^* || changed || Implemented as `meta_title` property ||
+|| get_meta_track*^2^* || changed || Implemented as `meta_track` property ||
+|| get_meta_year*^2^* || changed || Implemented as `meta_year` property ||
 || get_percent_pos*^1^* || excluded || Use `percent_pos` property instead ||
 || get_property || excluded || Internally used ||
 || get_sub_visibility*^1^* || excluded || Use `sub_visibility` property instead ||
@@ -62,6 +78,7 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 || panscan || excluded || Use `panscan` property instead ||
 || saturation || excluded || Use `saturation` property instead ||
 || set_property || excluded || Internally used ||
+|| step_property || excluded || Internally used, see usage of `StepSize` class below ||
 || sub_alignment || excluded || Use `sub_alignment` property instead ||
 || sub_delay || excluded || Use `sub_delay` property instead ||
 || sub_demux || excluded || Use `sub_demux` property instead ||
@@ -92,31 +109,70 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 
 MPlayer properties can be listed using: `mplayer -list-properties`
 
+Most of the MPlayer properties were implemented as Python properties (new-style classes).
+
+The following table lists the properties that were not implemented (_excluded_) or were renamed:
+
 || *Property* || *Status* || *Remark* ||
 || metadata || excluded || Use the `meta_*` properties described above ||
 || metadata/`*` || excluded || Use the `meta_*` properties described above ||
 || pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
 || path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
 
-== Types ==
+*NOTE: The `step_property` command is implemented using the `StepSize` class*
 
-The types of the properties are automatically converted from the MPlayer type to the Python type and vice-versa.
+= Usage =
 
-|| *MPlayer Type* || *Python Type* ||
-|| Flag || bool ||
-|| Float || float ||
-|| Integer || int ||
-|| Position || int ||
-|| String || str ||
-|| Time || float ||
+== Commands ==
 
-This can be seen in the following example:
-
+MPlayer commands are implemented as Python methods. As such, they can be used like so:
 {{{
 p = Player()
 p.start()
+
+# Use the loadfile command
 p.loadfile('/path/to/file.mkv')
+
+# Use the pause command
+p.pause()
+}}}
+
+== Properties ==
+
+MPlayer properties are implemented as Python properties. As such, they can be used like so (notice the automatic type conversion):
+
+{{{
+from mplayer import Player, StepSize
+
+p = Player()
+p.start()
+
+p.loadfile('/path/to/file.mkv')
+
+# Get the value of the 'fullscreen' property
 p.fullscreen # returns a bool, True or False
-p.speed # returns a float
-p.fullscreen = True # set to fullscreen
+
+# Get the value of the 'time_pos' property
+p.time_pos # returns a float
+
+# Set to fullscreen
+p.fullscreen = True
+
+# Toggle fullscreen, the same applies to all bool-type properties
+p.fullscreen = StepSize()
+
+# Seek to start of file
+p.time_pos = 0
+
+# Seek +30 seconds
+p.time_pos += 30
+
+# Seek +30 seconds (faster than the one above)
+p.time_pos = StepSize(30)
+
+# Seek -10 seconds
+p.time_pos = StepSize(-10)
+
+# Step using default value
+p.time_pos = StepSize()
 }}}
