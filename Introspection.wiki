@@ -123,7 +123,7 @@ The following table lists the properties that were not implemented (_excluded_) 
 
 = Usage =
 
-== Commands ==
+== Methods ==
 
 MPlayer commands are implemented as Python methods. As such, they can be used like so:
 {{{
@@ -137,7 +137,7 @@ p.loadfile('/path/to/file.mkv')
 p.pause()
 }}}
 
-== Properties ==
+== Property Access ==
 
 To implement the `step_property` command, the `Step` class together with standard property access are used.
 {{{
