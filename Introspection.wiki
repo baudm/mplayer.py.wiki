@@ -150,29 +150,46 @@ p.start()
 p.loadfile('/path/to/file.mkv')
 
 # Get the value of the 'fullscreen' property
+# Equivalent to 'get_property fullscreen'
 p.fullscreen # returns a bool, True or False
 
 # Get the value of the 'time_pos' property
+# Equivalent to 'get_property time_pos'
 p.time_pos # returns a float
 
 # Set to fullscreen
+# Equivalent to 'set_property fullscreen 1'
 p.fullscreen = True
 
 # Toggle fullscreen, the same applies to all bool-type properties
+# Equivalent to 'step_property fullscreen'
 p.fullscreen = StepSize()
 
 # Seek to start of file
+# Equivalent to 'set_property time_pos 0'
 p.time_pos = 0
 
 # Seek +30 seconds
+# Equivalent to 'get_property time_pos', then 'set_property time_pos <current + 30>'
 p.time_pos += 30
 
 # Seek +30 seconds (faster than the one above)
+# Equivalent to 'step_property time_pos 30'
 p.time_pos = StepSize(30)
 
 # Seek -10 seconds
+# Equivalent to 'step_property time_pos -10'
 p.time_pos = StepSize(-10)
 
-# Step using default value
+# Step up using the default value
+# Equivalent to 'step_property time_pos'
 p.time_pos = StepSize()
+
+# Step down using the default value
+# Equivalent to 'step_property time_pos 0 -1'
+p.time_pos = StepSize(direction=-1)
+
+# Seek -10 seconds in the negative direction (same as seek +10 seconds)
+# Equivalent to 'step_property time_pos -10 -1'
+p.time_pos = StepSize(-10, -1)
 }}}
