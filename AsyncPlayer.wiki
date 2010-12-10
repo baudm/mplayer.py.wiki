@@ -11,6 +11,7 @@ Note that by default, the module global `asyncore.socket_map` is used. A differe
 = Sample Usage =
 
 {{{
+import asyncore
 from mplayer.async import AsyncPlayer
 
 player = AsyncPlayer()
