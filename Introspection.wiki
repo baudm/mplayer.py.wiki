@@ -41,7 +41,7 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 
 Most of the MPlayer commands were implemented as Python methods.
 
-The following table lists the commands that were not implemented (_excluded_) or were implemented as properties (_changed_):
+The following table lists the commands that were not implemented (_excluded_):
 
 || *Command* || *Status* || *Remark* ||
 || ass_use_margins || excluded || Use `ass_use_margins` property instead ||
@@ -55,13 +55,6 @@ The following table lists the commands that were not implemented (_excluded_) or
 || get_audio_codec*^1^* || excluded || Use `audio_codec` property instead ||
 || get_audio_samples*^1^* || excluded || Use `samplerate` and `channels` properties instead ||
 || get_file_name*^1^* || excluded || Use `filename` property instead ||
-|| get_meta_album*^2^* || changed || Implemented as `meta_album` property ||
-|| get_meta_artist*^2^* || changed || Implemented as `meta_artist` property ||
-|| get_meta_comment*^2^* || changed || Implemented as `meta_comment` property ||
-|| get_meta_genre*^2^* || changed || Implemented as `meta_genre` property ||
-|| get_meta_title*^2^* || changed || Implemented as `meta_title` property ||
-|| get_meta_track*^2^* || changed || Implemented as `meta_track` property ||
-|| get_meta_year*^2^* || changed || Implemented as `meta_year` property ||
 || get_percent_pos*^1^* || excluded || Use `percent_pos` property instead ||
 || get_property || excluded || Internally used ||
 || get_sub_visibility*^1^* || excluded || Use `sub_visibility` property instead ||
@@ -103,8 +96,6 @@ The following table lists the commands that were not implemented (_excluded_) or
 
 *^1^* command name is different from property name
 
-*^2^* command exposed as a property
-
 == Properties ==
 
 MPlayer properties can be listed using: `mplayer -list-properties`
@@ -114,8 +105,8 @@ Most of the MPlayer properties were implemented as Python properties (new-style 
 The following table lists the properties that were not implemented (_excluded_) or were renamed:
 
 || *Property* || *Status* || *Remark* ||
-|| metadata || excluded || Use the `meta_*` properties described above ||
-|| metadata/`*` || excluded || Use the `meta_*` properties described above ||
+|| metadata || excluded || Use the `get_meta_*` methods ||
+|| metadata/`*` || excluded || Use the `get_meta_*` methods ||
 || pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
 || path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
 
