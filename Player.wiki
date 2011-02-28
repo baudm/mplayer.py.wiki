@@ -9,6 +9,34 @@ An out-of-process wrapper for MPlayer. It provides the basic Pythonic interface 
 
 Note that MPlayer's stdout is `PIPE`d by default. Be warned that the MPlayer process might hang if the PIPE buffers get filled up.
 
+== Class Attributes ==
+
+=== `path` ===
+path to the MPlayer executable (default: `'mplayer'`)
+
+=== `command_prefix` ===
+prefix used for MPlayer commands (default: `PAUSING_KEEP_FORCE`).
+
+This is particularly useful for changing the MPlayer behavior when accessing properties. For generated methods, you can specify the prefix to be used like so:
+{{{
+# Set the default prefix to be 'pausing_keep'
+mplayer.Player.command_prefix = mplayer.PAUSING_KEEP
+p = mplayer.Player()
+p.start()
+...
+# Use 'pausing_keep_force' JUST for this call
+p.get_meta_artist(prefix=mplayer.PAUSING_KEEP_FORCE)
+}}}
+
+=== `query_timeout` ===
+timeout in seconds for commands which could return values (default: `0.5`)
+
+This is also particularly useful for changing the default timeout for property access. For `get_*` methods like `get_meta_artist()` above, one can set the timeout for each call like so:
+{{{
+# Wait for a response for 1 second max
+p.get_meta_artist(timeout=1.0)
+}}}
+
 = Sample Usage =
 
 {{{
