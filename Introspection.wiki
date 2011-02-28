@@ -32,8 +32,9 @@ The following table shows the type map:
 || Float || float ||
 || Integer || int ||
 || Position || int ||
-|| String || str ||
 || Time || float ||
+|| String || str ||
+|| String list || dict ||
 
 == Commands ==
 
@@ -105,7 +106,6 @@ Most of the MPlayer properties were implemented as Python properties (new-style 
 The following table lists the properties that were not implemented (_excluded_) or were renamed:
 
 || *Property* || *Status* || *Remark* ||
-|| metadata || excluded || Use the `get_meta_*` methods ||
 || metadata/`*` || excluded || Use the `get_meta_*` methods ||
 || pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
 || path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
