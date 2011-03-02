@@ -23,7 +23,7 @@ Player.introspect()
 
 == Types ==
 
-MPlayer types are automatically converted to the corresponding the Python type and vice-versa.
+MPlayer types are automatically converted to the corresponding the Python type and vice-versa (except for _String list_).
 
 The following table shows the type map:
 
@@ -40,7 +40,7 @@ The following table shows the type map:
 
 MPlayer commands can be listed using: `mplayer -input cmdlist`
 
-Most of the MPlayer commands were implemented as Python methods.
+Most of the MPlayer commands were implemented as Python methods. Take note that MPlayer properties take precedence over commands. That is, for instance, the `ass_use_margins` command will not be generated in favor of the `ass_use_margins` property.
 
 The following table lists the commands that were not implemented (_excluded_):
 
