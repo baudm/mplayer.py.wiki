@@ -1,7 +1,7 @@
 = Synopsis =
 
 {{{
-QtPlayer(args=(), stdout=PIPE, stderr=None)
+QtPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True)
 }}}
 
 This is a `Player` subclass with Qt integration. It is meant to be used together with the Qt event loop to take advantage of the publish-subscribe system.
@@ -14,8 +14,8 @@ from PyQt4 import QtCore
 from mplayer.qt4 import QtPlayer
 
 app = QtCore.QCoreApplication(sys.argv)
-player = QtPlayer()
-player.args = ['-really-quiet', '-msglevel', 'global=6']
+# Here, autospawn is True so no need to manually call player.spawn() later
+player = QtPlayer(['-really-quiet', '-msglevel', 'global=6'])
 
 def handle_data(data):
     if not data.startswith('EOF code'):
@@ -28,9 +28,6 @@ def handle_data(data):
 
 # Hook a subscriber to MPlayer's stdout
 player.stdout.hook(handle_data)
-
-# Start the MPlayer process
-player.start()
 
 # Play a file
 player.loadfile('/path/to/file.mkv')
