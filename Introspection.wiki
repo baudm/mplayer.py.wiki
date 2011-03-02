@@ -119,7 +119,6 @@ The following table lists the properties that were not implemented (_excluded_) 
 MPlayer commands are implemented as Python methods. As such, they can be used like so:
 {{{
 p = Player()
-p.start()
 
 # Use the loadfile command
 p.loadfile('/path/to/file.mkv')
@@ -141,7 +140,6 @@ MPlayer properties are implemented as Python properties. As such, they can be us
 from mplayer import Player, Step
 
 p = Player()
-p.start()
 
 p.loadfile('/path/to/file.mkv')
 
