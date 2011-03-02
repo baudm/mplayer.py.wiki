@@ -1,7 +1,7 @@
 = Synopsis =
 
 {{{
-AsyncPlayer(args=(), stdout=PIPE, stderr=None, socket_map=None)
+AsyncPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True, socket_map=None)
 }}}
 
 This is a `Player` subclass with asyncore integration. It is meant to be used together with `asyncore.loop` to take advantage of the publish-subscribe system.
@@ -14,7 +14,10 @@ Note that by default, the module global `asyncore.socket_map` is used. A differe
 import asyncore
 from mplayer.async import AsyncPlayer
 
-player = AsyncPlayer()
+# Don't autospawn because we want to setup the args later
+player = AsyncPlayer(autospawn=False)
+
+# Setup additional args
 player.args = ['-really-quiet', '-msglevel', 'global=6']
 
 def handle_data(data):
@@ -26,8 +29,8 @@ def handle_data(data):
 # hook a subscriber to MPlayer's stdout
 player.stdout.hook(handle_data)
 
-# start the MPlayer process
-player.start()
+# Manually spawn the MPlayer process
+player.spawn()
 
 # play a file
 player.loadfile('/path/to/file.mkv')
