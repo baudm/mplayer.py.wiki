@@ -2,10 +2,15 @@
 = Synopsis =
 
 {{{
-Player(args=(), stdout=PIPE, stderr=None)
+Player(args=(), stdout=PIPE, stderr=None, autospawn=True)
 }}}
 
 An out-of-process wrapper for MPlayer. It provides the basic Pythonic interface for sending commands and receiving responses to and from MPlayer. Take note that MPlayer is always started in 'slave', 'idle', and 'quiet' modes.
+
+  * `args` - additional arguments to be passed to MPlayer
+  * `stdout` - handle to MPlayer's stdout (`mplayer.PIPE` or `None`)
+  * `stderr` - handle to MPlayer's stderr (`mplayer.PIPE`, `mplayer.STDOUT`, or `None`)
+  * `autospawn` - spawn the underlying MPlayer process upon instantiation
 
 Note that MPlayer's stdout is `PIPE`d by default. Be warned that the MPlayer process might hang if the PIPE buffers get filled up.
 
@@ -15,17 +20,16 @@ Note that MPlayer's stdout is `PIPE`d by default. Be warned that the MPlayer pro
 path to the MPlayer executable (default: `'mplayer'`)
 
 === `command_prefix` ===
-prefix used for MPlayer commands (default: `PAUSING_KEEP_FORCE`).
+prefix used for MPlayer commands (default: `CommandPrefix.PAUSING_KEEP_FORCE`).
 
 This is particularly useful for changing the MPlayer behavior when accessing properties. For generated methods, you can specify the prefix to be used like so:
 {{{
 from mplayer import Player, CommandPrefix
 
 p = Player()
-p.start()
 ...
-# Use 'pausing_keep_force' JUST for this call
-p.get_meta_artist(prefix=CommandPrefix.PAUSING_KEEP_FORCE)
+# Use 'pausing_toggle' JUST for this call
+p.get_meta_artist(prefix=CommandPrefix.PAUSING_TOGGLE)
 }}}
 
 = Sample Usage =
@@ -33,12 +37,11 @@ p.get_meta_artist(prefix=CommandPrefix.PAUSING_KEEP_FORCE)
 {{{
 from mplayer import Player, CommandPrefix
 
-# Set default prefix
+# Set default prefix for all Player instances
 Player.command_prefix = CommandPrefix.PAUSING_KEEP
-player = Player()
 
-# Start the MPlayer process
-player.start()
+# Since autospawn is True by default, no need to call player.spawn() manually
+player = Player()
 
 # Play a file
 player.loadfile('/path/to/file.mkv')
