@@ -19,29 +19,22 @@ prefix used for MPlayer commands (default: `PAUSING_KEEP_FORCE`).
 
 This is particularly useful for changing the MPlayer behavior when accessing properties. For generated methods, you can specify the prefix to be used like so:
 {{{
-# Set the default prefix to be 'pausing_keep'
-mplayer.Player.command_prefix = mplayer.PAUSING_KEEP
-p = mplayer.Player()
+from mplayer import Player, CommandPrefix
+
+p = Player()
 p.start()
 ...
 # Use 'pausing_keep_force' JUST for this call
-p.get_meta_artist(prefix=mplayer.PAUSING_KEEP_FORCE)
-}}}
-
-=== `query_timeout` ===
-timeout in seconds for commands which could return values (default: `0.5`)
-
-This is also particularly useful for changing the default timeout for property access. For `get_*` methods like `get_meta_artist()` above, one can set the timeout for each call like so:
-{{{
-# Wait for a response for 1 second max
-p.get_meta_artist(timeout=1.0)
+p.get_meta_artist(prefix=CommandPrefix.PAUSING_KEEP_FORCE)
 }}}
 
 = Sample Usage =
 
 {{{
-from mplayer import Player
+from mplayer import Player, CommandPrefix
 
+# Set default prefix
+Player.command_prefix = CommandPrefix.PAUSING_KEEP
 player = Player()
 
 # Start the MPlayer process
@@ -49,6 +42,12 @@ player.start()
 
 # Play a file
 player.loadfile('/path/to/file.mkv')
+
+# Pause playback
+player.pause()
+
+# Get metadata using 'pausing_keep_force'
+player.get_meta_title(prefix=CommandPrefix.PAUSING_KEEP_FORCE)
 
 # Print the filename
 print player.filename
@@ -58,4 +57,7 @@ player.time_pos += 5
 
 # Set to fullscreen
 player.fullscreen = True
+
+# Terminate MPlayer
+player.quit()
 }}}
