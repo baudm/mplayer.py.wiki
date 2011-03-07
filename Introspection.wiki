@@ -11,7 +11,7 @@ In actuality, only a few number of methods are coded in `Player`. Most methods s
 from mplayer import Player
 
 # First, specify the correct path to the MPlayer executable
-Player.path = '/actual/path/to/the/mplayer-bin'
+Player.exec_path = '/actual/path/to/the/mplayer-bin'
 
 # Then, manually call the introspect() class method
 Player.introspect()
@@ -56,6 +56,13 @@ The following table lists the commands that were not implemented (_excluded_):
 || get_audio_codec*^1^* || excluded || Use `audio_codec` property instead ||
 || get_audio_samples*^1^* || excluded || Use `samplerate` and `channels` properties instead ||
 || get_file_name*^1^* || excluded || Use `filename` property instead ||
+|| get_meta_album*^1^* || excluded || Use `metadata` property instead ||
+|| get_meta_artist*^1^* || excluded || Use `metadata` property instead ||
+|| get_meta_comment*^1^* || excluded || Use `metadata` property instead ||
+|| get_meta_genre*^1^* || excluded || Use `metadata` property instead ||
+|| get_meta_title*^1^* || excluded || Use `metadata` property instead ||
+|| get_meta_track*^1^* || excluded || Use `metadata` property instead ||
+|| get_meta_year*^1^* || excluded || Use `metadata` property instead ||
 || get_percent_pos*^1^* || excluded || Use `percent_pos` property instead ||
 || get_property || excluded || Internally used ||
 || get_sub_visibility*^1^* || excluded || Use `sub_visibility` property instead ||
@@ -106,9 +113,8 @@ Most of the MPlayer properties were implemented as Python properties (new-style 
 The following table lists the properties that were not implemented (_excluded_) or were renamed:
 
 || *Property* || *Status* || *Remark* ||
-|| metadata/`*` || excluded || Use the `get_meta_*` methods ||
+|| metadata/`*` || excluded || Use the `metadata` property instead ||
 || pause || renamed || Renamed to `paused` to avoid conflict with the `pause()` method ||
-|| path || renamed || Renamed to `filepath` to avoid conflict with the `path` class attribute and to make it consistent with the `filename` property ||
 
 *NOTE: The `step_property` command is implemented using the `Step` class (see _Property Access_ below)*
 
