@@ -16,7 +16,7 @@ Note that MPlayer's stdout is `PIPE`d by default. Be warned that the MPlayer pro
 
 == Class Attributes ==
 
-=== `path` ===
+=== `exec_path` ===
 path to the MPlayer executable (default: `'mplayer'`)
 
 === `command_prefix` ===
@@ -51,8 +51,9 @@ player.loadfile('/path/to/file.mkv')
 # Pause playback
 player.pause()
 
-# Get metadata using 'pausing_keep_force'
-player.get_meta_title(prefix=CommandPrefix.PAUSING_KEEP_FORCE)
+# Get title from metadata
+metadata = player.metadata or {}
+print metadata.get('Title', '')
 
 # Print the filename
 print player.filename
