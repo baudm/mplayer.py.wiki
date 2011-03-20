@@ -41,7 +41,7 @@ MPlayer types are automatically converted to a corresponding Python type. The ty
 
 MPlayer properties can be listed using: `mplayer -list-properties`
 
-All MPlayer properties are implemented as Python properties (new-style classes). This means that the functionality of the `get_property <property>` and `set_property <property> <value>` commands are implemented using property _getters_ and _setters_, respectively. Since Python properties do not inherently support _stepping_ `[`up or down`]` a property, the `Step` class is used, together with standard [Introspection#Property_Access property access], to implement the `step_property <property>` command.
+All MPlayer properties are implemented as Python properties (new-style classes). This means that the functionality of the `get_property` and `set_property` commands are implemented using property _getters_ and _setters_, respectively. Since Python properties do not inherently support _stepping_ `[`up or down`]` a property, the `Step` class is used, together with standard [Introspection#Property_Access property access], to implement the `step_property` command.
 
 The following table lists the properties that were renamed:
 
