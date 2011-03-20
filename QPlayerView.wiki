@@ -4,7 +4,16 @@
 QPlayerView(parent=None)
 }}}
 
-`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer`. Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. It has one custom signal, `completed`, which is emitted when the currently playing file is finished.
+`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer`. Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. It has seven custom signals which are emitted depending on the EOF code emitted by MPlayer:
+
+|| *EOF code* || *Signal* ||
+|| 1 || `eof_next_entry` ||
+|| -1 || `eof_prev_entry` ||
+|| 2 || `eof_next_src` ||
+|| -2 || `eof_prev_src` ||
+|| 3 || `eof_up_next` ||
+|| -3 || `eof_up_prev` ||
+|| 4 || `eof_stop` ||
 
 = Sample Usage =
 
@@ -23,7 +32,7 @@ w.setWindowTitle('QtPlayer')
 p = QPlayerView(w)
 
 # Quit application after file has finished playing
-p.completed.connect(app.closeAllWindows)
+p.eof_next_entry.connect(app.closeAllWindows)
 
 p.resize(640, 480)
 w.show()
