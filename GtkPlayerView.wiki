@@ -4,7 +4,16 @@
 GtkPlayerView()
 }}}
 
-`GtkPlayerView` is a subclass of `gtk.Socket`. Because of this, it can be readily used in GTK applications. Moreover, it uses `GPlayer` internally to control MPlayer. It has one custom signal, `complete`, which is emitted when the currently playing file is finished.
+`GtkPlayerView` is a subclass of `gtk.Socket`. Because of this, it can be readily used in GTK applications. Moreover, it uses `GPlayer` internally to control MPlayer. It has seven custom signals which are emitted depending on the EOF code emitted by MPlayer:
+
+|| *EOF code* || *Signal* ||
+|| 1 || `eof_next_entry` ||
+|| -1 || `eof_prev_entry` ||
+|| 2 || `eof_next_src` ||
+|| -2 || `eof_prev_src` ||
+|| 3 || `eof_up_next` ||
+|| -3 || `eof_up_prev` ||
+|| 4 || `eof_stop` ||
 
 = Sample Usage =
 
@@ -24,7 +33,7 @@ w.connect('destroy', gtk.main_quit)
 p = GtkPlayerView()
 
 # Quit application after file has finished playing
-p.connect('complete', gtk.main_quit)
+p.connect('eof_next_entry', gtk.main_quit)
 
 w.add(p)
 w.show_all()
