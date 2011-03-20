@@ -26,8 +26,8 @@ def handle_data(data):
         # Quit the application
         app.quit()
 
-# Hook a subscriber to MPlayer's stdout
-player.stdout.hook(handle_data)
+# Connect a subscriber to MPlayer's stdout
+player.stdout.connect(handle_data) # In 0.6.0: player.stdout.hook(handle_data)
 
 # Play a file
 player.loadfile('/path/to/file.mkv')
