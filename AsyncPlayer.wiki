@@ -1,12 +1,12 @@
 = Synopsis =
 
 {{{
-AsyncPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True, socket_map=None)
+AsyncPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True, map=None)
 }}}
 
 This is a `Player` subclass with asyncore integration. It is meant to be used together with `asyncore.loop` to take advantage of the publish-subscribe system.
 
-Note that by default, the module global `asyncore.socket_map` is used. A different `socket_map` can be specified.
+The optional parameter `map` corresponds to the mapping (dictionary) that will be used with `asyncore.loop()`. By default, this is the module global `asyncore.socket_map`. A different mapping can be specified.
 
 = Sample Usage =
 
