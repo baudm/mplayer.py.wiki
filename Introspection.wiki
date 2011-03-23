@@ -5,7 +5,7 @@
 
 The MPlayer commands and properties found in http://www.mplayerhq.hu/DOCS/tech/slave.txt are mapped to methods and properties, respectively.
 
-In actuality, the `quit()` method is the only command hard-coded in `Player`. All other methods such as `loadfile()`, `pause()`, etc. and properties such as `time_pos`, `fullscreen`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
+In actuality, only the `quit` command is hard-coded in `Player` (as the `quit()` method). All other methods such as `loadfile()`, `pause()`, etc. and properties such as `time_pos`, `fullscreen`, etc. are automatically generated upon importing the `mplayer` module. In the case that the MPlayer binary is located in a non-standard location, introspection can be manually initiated as follows:
 
 {{{
 from mplayer import Player
@@ -18,6 +18,20 @@ Player.introspect()
 }}}
 
 *Note that introspection also applies to all subclasses of `Player`.*
+
+== Introspection Rules ==
+Because of the dynamic nature of the wrapper, the exposed^1^ or hidden^2^ methods and properties (attributes, collectively) depend on the version of MPlayer introspected. However, the list of attributes is predictable because introspection follows the _rules_ listed below:
+
+  # Expose ALL properties
+  # Hide ALL `get_*` commands (e.g. `get_file_name`) `[`because properties already cover the functionality of these commands`]`
+  # Hide ALL `*_property` commands (e.g. `set_property`) `[`because these commands are used internally`]`
+  # Hide ALL commands which implement the functionality of a property (e.g. `frame_drop`)
+
+By using the rules listed above, the resulting `Player` API after introspection will be much leaner as compared to just blindly exposing ALL slave commands.
+
+^1^exposed in the `Player` API as a method or property; can be accessed normally
+
+^2^not available in the `Player` API but can be accessed using some of the _private_ methods of `Player` (but is not recommended)
 
 = Details =
 
