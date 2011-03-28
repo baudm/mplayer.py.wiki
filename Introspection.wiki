@@ -68,66 +68,51 @@ MPlayer commands can be listed using: `mplayer -input cmdlist`
 
 Most MPlayer commands are implemented as Python methods except the `get_*` commands (e.g. `get_file_name`) and all other commands which duplicate the functionality of a corresponding MPlayer property. In other words, MPlayer properties take precedence over commands. That is, for instance, the `audio_delay` command will not be implemented in favor of the `audio_delay` property.
 
-The following table lists the commands that were not implemented (note that this will vary depending on the version of MPlayer):
+The following table lists some of the commands that were not implemented (note that this will vary depending on the version of MPlayer):
 
 || *Command* || *Status* || *Remarks* ||
-|| `ass_use_margins` || excluded || Use `ass_use_margins` property instead ||
-|| `audio_delay` || excluded || Use `audio_delay` property instead ||
-|| `balance` || excluded || Use `balance` property instead ||
-|| `brightness` || excluded || Use `brightness` property instead ||
-|| `contrast` || excluded || Use `contrast` property instead ||
-|| `frame_drop`^*^ || excluded || Use `framedropping` property instead ||
-|| `gamma` || excluded || Use `gamma` property instead ||
-|| `get_audio_bitrate`^*^ || excluded || Use `audio_bitrate` property instead ||
-|| `get_audio_codec`^*^ || excluded || Use `audio_codec` property instead ||
-|| `get_audio_samples`^*^ || excluded || Use `samplerate` and `channels` properties instead ||
-|| `get_file_name`^*^ || excluded || Use `filename` property instead ||
-|| `get_meta_album`^*^ || excluded || Use `metadata` property instead ||
-|| `get_meta_artist`^*^ || excluded || Use `metadata` property instead ||
-|| `get_meta_comment`^*^ || excluded || Use `metadata` property instead ||
-|| `get_meta_genre`^*^ || excluded || Use `metadata` property instead ||
-|| `get_meta_title`^*^ || excluded || Use `metadata` property instead ||
-|| `get_meta_track`^*^ || excluded || Use `metadata` property instead ||
-|| `get_meta_year`^*^ || excluded || Use `metadata` property instead ||
-|| `get_percent_pos`^*^ || excluded || Use `percent_pos` property instead ||
+|| `forced_subs_only` || excluded || Use `sub_forced_only` property instead ||
+|| `frame_drop` || excluded || Use `framedropping` property instead ||
+|| `get_audio_bitrate` || excluded || Use `audio_bitrate` property instead ||
+|| `get_audio_codec` || excluded || Use `audio_codec` property instead ||
+|| `get_audio_samples` || excluded || Use `samplerate` and `channels` properties instead ||
+|| `get_file_name` || excluded || Use `filename` property instead ||
+|| `get_meta_album` || excluded || Use `metadata['Album']` instead ||
+|| `get_meta_artist` || excluded || Use `metadata['Artist']` instead ||
+|| `get_meta_comment` || excluded || Use `metadata['Comment']` instead ||
+|| `get_meta_genre` || excluded || Use `metadata['Genre']` instead ||
+|| `get_meta_title` || excluded || Use `metadata['Title']` instead ||
+|| `get_meta_track` || excluded || Use `metadata['Track Number']` instead ||
+|| `get_meta_year` || excluded || Use `metadata['Year']` instead ||
+|| `get_percent_pos` || excluded || Use `percent_pos` property instead ||
 || `get_property` || excluded || Internally used ||
-|| `get_sub_visibility`^*^ || excluded || Use `sub_visibility` property instead ||
-|| `get_time_length`^*^ || excluded || Use `length` property instead ||
-|| `get_time_pos`^*^ || excluded || Use `time_pos` property instead ||
-|| `get_vo_fullscreen`^*^ || excluded || Use `fullscreen` property instead ||
-|| `get_video_bitrate`^*^ || excluded || Use `video_bitrate` property instead ||
-|| `get_video_codec`^*^ || excluded || Use `video_codec` property instead ||
-|| `get_video_resolution`^*^ || excluded || Use `video_resolution` property instead ||
-|| `hue` || excluded || Use `hue` property instead ||
-|| `loop` || excluded || Use `loop` property instead ||
-|| `mute` || excluded || Use `mute` property instead ||
-|| `osd`^*^ || excluded || Use `osdlevel` property instead ||
-|| `panscan` || excluded || Use `panscan` property instead ||
-|| `saturation` || excluded || Use `saturation` property instead ||
+|| `get_sub_visibility` || excluded || Use `sub_visibility` property instead ||
+|| `get_time_length` || excluded || Use `length` property instead ||
+|| `get_time_pos` || excluded || Use `time_pos` property instead ||
+|| `get_vo_fullscreen` || excluded || Use `fullscreen` property instead ||
+|| `get_video_bitrate` || excluded || Use `video_bitrate` property instead ||
+|| `get_video_codec` || excluded || Use `video_codec` property instead ||
+|| `get_video_resolution` || excluded || Use `width` and `height` properties instead ||
+|| `osd` || excluded || Use `osdlevel` property instead ||
+|| `seek_chapter` || excluded || Use `chapter` property instead ||
 || `set_property` || excluded || Internally used ||
+|| `speed_incr` || excluded || Use `speed` property instead ||
+|| `speed_mult` || excluded || Use `speed` property instead ||
+|| `speed_set` || excluded || Use `speed` property instead ||
 || `step_property` || excluded || Internally used, see usage of the `Step` class [Introspection#Property_Access below] ||
-|| `sub_alignment` || excluded || Use `sub_alignment` property instead ||
-|| `sub_delay` || excluded || Use `sub_delay` property instead ||
-|| `sub_demux` || excluded || Use `sub_demux` property instead ||
-|| `sub_file` || excluded || Use `sub_file` property instead ||
-|| `sub_pos` || excluded || Use `sub_pos` property instead ||
-|| `sub_scale` || excluded || Use `sub_scale` property instead ||
-|| `sub_source` || excluded || Use `sub_source` property instead ||
-|| `sub_visibility` || excluded || Use `sub_visibility` property instead ||
-|| `sub_vob` || excluded || Use `sub_vob` property instead ||
-|| `switch_audio` || excluded || Use `switch_audio` property instead ||
-|| `tv_set_brightness`^*^ || excluded || Use `tv_brightness` property instead ||
-|| `tv_set_contrast`^*^ || excluded || Use `tv_contrast` property instead ||
-|| `tv_set_hue`^*^ || excluded || Use `tv_hue` property instead ||
-|| `tv_set_saturation`^*^ || excluded || Use `tv_saturation` property instead ||
-|| `vo_border`^*^ || excluded || Use `border` property instead ||
-|| `vo_fullscreen`^*^ || excluded || Use `fullscreen` property instead ||
-|| `vo_ontop`^*^ || excluded || Use `ontop` property instead ||
-|| `vo_rootwin`^*^ || excluded || Use `rootwin` property instead ||
-|| `volume` || excluded || Use `volume` property instead ||
-
-*NOTE:*
-^*^command name is different from corresponding property name
+|| `sub_select` || excluded || Use `sub` property instead ||
+|| `sub_step` || excluded || Use `sub` property instead ||
+|| `switch_angle` || excluded || Use `angle` property instead ||
+|| `switch_vsync` || excluded || Use `vsync` property instead ||
+|| `tv_set_brightness` || excluded || Use `tv_brightness` property instead ||
+|| `tv_set_contrast` || excluded || Use `tv_contrast` property instead ||
+|| `tv_set_hue` || excluded || Use `tv_hue` property instead ||
+|| `tv_set_saturation` || excluded || Use `tv_saturation` property instead ||
+|| `vo_border` || excluded || Use `border` property instead ||
+|| `vo_fullscreen` || excluded || Use `fullscreen` property instead ||
+|| `vo_ontop` || excluded || Use `ontop` property instead ||
+|| `vo_rootwin` || excluded || Use `rootwin` property instead ||
+|| `vobsub_lang` || excluded || Use `sub` property instead ||
 
 = Usage =
 
