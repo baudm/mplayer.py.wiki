@@ -1,19 +1,22 @@
 = Synopsis =
 
 {{{
-QPlayerView(parent=None)
+QPlayerView(parent=None, args=(), stderr=None)
 }}}
 
-`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer`. Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. It has seven custom signals which are emitted depending on the EOF code emitted by MPlayer:
+|| *Name* || *Default Value* || *Valid Values* || *Description ||
+|| `args` || `()` || tuples || additional MPlayer arguments ||
+|| `stderr` || `None` || `None`, `subprocess.STDOUT`, or any writable `file` object || handle for MPlayer's stderr ||
 
-|| *EOF code* || *Signal* ||
-|| 1 || `eof_next_entry` ||
-|| -1 || `eof_prev_entry` ||
-|| 2 || `eof_next_src` ||
-|| -2 || `eof_prev_src` ||
-|| 3 || `eof_up_next` ||
-|| -3 || `eof_up_prev` ||
-|| 4 || `eof_stop` ||
+`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer`. Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. 
+
+== Properties ==
+|| *Name* || *Description ||
+|| `player` || `QtPlayer` instance ||
+
+== Custom Signals ==
+|| *Name* || *Parameters* || *Emitted when* ||
+|| `eof` || EOF code (type: int) || 'EOF code' is seen in MPlayer's stdout ||
 
 = Sample Usage =
 
@@ -29,16 +32,16 @@ w.resize(640, 480)
 w.setWindowTitle('QtPlayer')
 
 # Create a player view
-p = QPlayerView(w)
+v = QPlayerView(w)
 
 # Quit application after file has finished playing
-p.eof_next_entry.connect(app.closeAllWindows)
+v.eof.connect(app.closeAllWindows)
 
-p.resize(640, 480)
+v.resize(640, 480)
 w.show()
 
 # Play the file
-p.loadfile('/path/to/file.mkv')
+v.player.loadfile('/path/to/file.mkv')
 
 # Enter the Qt event loop
 sys.exit(app.exec_())
