@@ -8,7 +8,7 @@ QPlayerView(parent=None, args=(), stderr=None)
 || `args` || `()` || tuples || additional MPlayer arguments ||
 || `stderr` || `None` || `None`, `subprocess.STDOUT`, or any writable `file` object || handle for MPlayer's stderr ||
 
-`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer`. Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. 
+`QPlayerView` is a subclass of `QtGui.QX11EmbedContainer` (or `QtGui.QWidget` in MS Windows). Because of this, it can be readily used in Qt applications. Moreover, it uses `QtPlayer` internally to control MPlayer. 
 
 == Properties ==
 || *Name* || *Description ||
