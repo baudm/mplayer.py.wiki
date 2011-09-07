@@ -1,0 +1,7 @@
+#summary Get mplayer.py source
+
+==mplayer.py code is now hosted at [https://github.com/baudm/mplayer.py GitHub]==
+Clone a local copy using:
+{{{
+git clone git://github.com/baudm/mplayer.py.git
+}}}
