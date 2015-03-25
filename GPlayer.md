@@ -1,14 +1,14 @@
-= Synopsis =
+# Synopsis
 
-{{{
+```
 GPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True)
-}}}
+```
 
 This is a `Player` subclass with GTK/GObject integration. It is meant to be used together with the GTK/GObject event loop to take advantage of the publish-subscribe system.
 
-= Sample Usage =
+# Sample Usage
 
-{{{
+```
 import gtk
 from mplayer.gtk2 import GPlayer
 
@@ -35,4 +35,4 @@ player.loadfile('/path/to/file.mkv')
 
 # Enter the GTK event loop
 gtk.main()
-}}}
+```

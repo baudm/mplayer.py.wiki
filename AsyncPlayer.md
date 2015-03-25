@@ -1,16 +1,16 @@
-= Synopsis =
+# Synopsis
 
-{{{
+```
 AsyncPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True, map=None)
-}}}
+```
 
 This is a `Player` subclass with asyncore integration. It is meant to be used together with `asyncore.loop` to take advantage of the publish-subscribe system.
 
 The optional parameter `map` corresponds to the mapping (dictionary) that will be used with `asyncore.loop()`. By default, this is the module global `asyncore.socket_map`. A different mapping can be specified.
 
-= Sample Usage =
+# Sample Usage
 
-{{{
+```
 import asyncore
 from mplayer.async import AsyncPlayer
 
@@ -37,4 +37,4 @@ player.loadfile('/path/to/file.mkv')
 
 # run the asyncore event loop
 asyncore.loop()
-}}}
+```

@@ -1,14 +1,14 @@
-= Synopsis =
+# Synopsis
 
-{{{
+```
 QtPlayer(args=(), stdout=PIPE, stderr=None, autospawn=True)
-}}}
+```
 
 This is a `Player` subclass with Qt integration. It is meant to be used together with the Qt event loop to take advantage of the publish-subscribe system.
 
-= Sample Usage =
+# Sample Usage
 
-{{{
+```
 import sys
 from PyQt4 import QtCore
 from mplayer.qt4 import QtPlayer
@@ -34,4 +34,4 @@ player.loadfile('/path/to/file.mkv')
 
 # Enter the Qt event loop
 sys.exit(app.exec_())
-}}}
+```
